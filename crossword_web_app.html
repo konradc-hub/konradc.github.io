@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Crossword</title>
+  <style>
+    body { font-family: Arial; text-align: center; }
+    .grid { display: grid; grid-template-columns: repeat(5, 50px); gap: 5px; justify-content: center; }
+    input {
+      width: 50px;
+      height: 50px;
+      text-align: center;
+      font-size: 20px;
+      text-transform: uppercase;
+    }
+    .black { background: black; }
+    .clues { margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Crossword Puzzle</h1>
+
+  <!-- Ad placeholder -->
+  <div id="ad" style="margin:20px; background:#eee; padding:10px;">
+    Your Ad Here
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="clues">
+    <p><b>Across:</b> 1. Opposite of yes</p>
+    <p><b>Down:</b> 1. Feline pet</p>
+  </div>
+
+  <script>
+    const layout = [
+      ["", "", "", "", ""],
+      ["", "#", "", "#", ""],
+      ["", "", "", "", ""],
+      ["", "#", "", "#", ""],
+      ["", "", "", "", ""]
+    ];
+
+    const answers = [
+      ["N","O","","",""],
+      ["","#","","#",""],
+      ["","","","",""],
+      ["","#","","#",""],
+      ["C","A","T","",""]
+    ];
+
+    const grid = document.getElementById("grid");
+
+    layout.forEach((row, i) => {
+      row.forEach((cell, j) => {
+        if (cell === "#") {
+          const div = document.createElement("div");
+          div.classList.add("black");
+          grid.appendChild(div);
+        } else {
+          const input = document.createElement("input");
+          input.maxLength = 1;
+
+          input.addEventListener("input", () => {
+            if (input.value === answers[i][j]) {
+              input.style.background = "lightgreen";
+            } else {
+              input.style.background = "white";
+            }
+          });
+
+          grid.appendChild(input);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

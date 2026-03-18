@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Crossword Hub</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f5f5f5; }
+    header { background: #222; color: white; padding: 15px; text-align: center; }
+    nav a { color: white; margin: 0 10px; text-decoration: none; font-weight: bold; }
+    .container { padding: 20px; max-width: 900px; margin: auto; background: white; }
+    .grid { display: grid; grid-template-columns: repeat(5, 50px); gap: 5px; justify-content: center; margin-top: 20px; }
+    input { width: 50px; height: 50px; text-align: center; font-size: 20px; text-transform: uppercase; }
+    .black { background: black; }
+    .clues { margin-top: 20px; }
+    footer { margin-top: 40px; padding: 20px; text-align: center; font-size: 12px; color: gray; }
+    .ad { margin:20px 0; background:#eee; padding:15px; text-align:center; }
+    button { padding: 10px 15px; margin-top: 10px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Daily Crossword Hub</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#puzzle">Puzzle</a>
+    <a href="#about">About</a>
+    <a href="#privacy">Privacy</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <h2 id="puzzle">Today's Puzzle</h2>
+
+  <div class="ad">
+    <!-- Replace this with AdSense code -->
+    Ad Space (Top Banner)
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="clues">
+    <p><b>Across:</b> 1. Opposite of yes</p>
+    <p><b>Down:</b> 1. Feline pet</p>
+  </div>
+
+  <button onclick="checkAnswers()">Check Answers</button>
+
+  <div class="ad">
+    Ad Space (Middle)
+  </div>
+
+  <h2 id="about">About</h2>
+  <p>This site provides free daily crossword puzzles for students and puzzle lovers. Come back every day for a new challenge!</p>
+
+  <h2 id="privacy">Privacy Policy</h2>
+  <p>We use third-party advertising (such as Google AdSense) which may use cookies to personalize ads. We do not collect personal information directly.</p>
+
+</div>
+
+<footer>
+  © 2026 Daily Crossword Hub | All rights reserved
+</footer>
+
+<script>
+  const layout = [
+    ["", "", "", "", ""],
+    ["", "#", "", "#", ""],
+    ["", "", "", "", ""],
+    ["", "#", "", "#", ""],
+    ["", "", "", "", ""]
+  ];
+
+  const answers = [
+    ["N","O","","",""],
+    ["","#","","#",""],
+    ["","","","",""],
+    ["","#","","#",""],
+    ["C","A","T","",""]
+  ];
+
+  const grid = document.getElementById("grid");
+  let inputs = [];
+
+  layout.forEach((row, i) => {
+    row.forEach((cell, j) => {
+      if (cell === "#") {
+        const div = document.createElement("div");
+        div.classList.add("black");
+        grid.appendChild(div);
+        inputs.push(null);
+      } else {
+        const input = document.createElement("input");
+        input.maxLength = 1;
+
+        grid.appendChild(input);
+        inputs.push({ el: input, i, j });
+      }
+    });
+  });
+
+  function checkAnswers() {
+    inputs.forEach(cell => {
+      if (!cell) return;
+      const { el, i, j } = cell;
+      if (el.value.toUpperCase() === answers[i][j]) {
+        el.style.background = "lightgreen";
+      } else {
+        el.style.background = "#ffcccc";
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
